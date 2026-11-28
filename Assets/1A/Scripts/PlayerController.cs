@@ -9,6 +9,7 @@ namespace Game1A
         private bool isRunning = false;
         private Rigidbody2D rb2D;
         private Animator animator;
+        private SpriteRenderer spriteRenderer;
         [SerializeField] private LayerMask groundLayer;
 
         [Header("Movement parameters")]
@@ -51,6 +52,7 @@ namespace Game1A
         {
             rb2D = GetComponent<Rigidbody2D>();
             animator = GetComponent<Animator>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
         void Start()
@@ -71,11 +73,13 @@ namespace Game1A
             {
                 isRunning = true;
                 transform.Translate(Time.deltaTime * moveSpeed, .0f, .0f, Space.World);
+                spriteRenderer.flipX = false; 
             }
             if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
             {
                 isRunning = true;
                 transform.Translate(-Time.deltaTime * moveSpeed, .0f, .0f, Space.World);
+                spriteRenderer.flipX = true; 
             }
 
             Debug.DrawRay(transform.position, rayLength * Vector2.down, Color.white, .33f, false);
