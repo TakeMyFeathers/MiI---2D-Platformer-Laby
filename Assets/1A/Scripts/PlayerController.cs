@@ -5,6 +5,7 @@ namespace Game1A
     public class PlayerController : MonoBehaviour
     {
         const float rayLength = 1.2f;
+        private Vector2 startPosition;
 
         private bool isRunning = false;
         private Rigidbody2D rb2D;
@@ -32,6 +33,19 @@ namespace Game1A
                 Debug.Log("Bonus");
                 col.gameObject.SetActive(false);
             }
+            if (col.CompareTag("Enemy"))
+            {
+                if (this.transform.position.y > col.gameObject.transform.position.y)
+                {
+                    Debug.Log("Killed an enemy");
+                }
+                else
+                {
+                    Debug.Log("Player has been killed! Raspawning!");
+                    this.transform.position = startPosition;
+                }
+
+            }
         }
 
         bool IsGrounded()
@@ -53,6 +67,7 @@ namespace Game1A
             rb2D = GetComponent<Rigidbody2D>();
             animator = GetComponent<Animator>();
             spriteRenderer = GetComponent<SpriteRenderer>();
+            startPosition = this.transform.position;
         }
 
         void Start()

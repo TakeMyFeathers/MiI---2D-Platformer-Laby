@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EagleController : MonoBehaviour
@@ -30,6 +31,24 @@ public class EagleController : MonoBehaviour
         
     }
 
+    IEnumerator KillOnAnimationEnd()
+    {
+        yield return new WaitForSeconds(.5f);
+        gameObject.SetActive(false);
+    }
+
+    void OnTriggerEnter2D(Collider2D col)
+    {
+        if (col.CompareTag("Player"))
+        {
+            if (this.transform.position.y < col.gameObject.transform.position.y)
+            {
+                animator.SetBool("isDead", true);
+                StartCoroutine(KillOnAnimationEnd());
+            }
+
+        }
+    }
 
     void Update()
     {
@@ -46,7 +65,7 @@ public class EagleController : MonoBehaviour
         }
         else
         {
-            if (this.transform.position.x > startPositionX - moveRange)
+            if (this.transform.position.x > startPositionX)
             {
                 MoveLeft();
             }
