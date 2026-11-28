@@ -26,6 +26,11 @@ namespace Game1A
             {
                 Debug.Log("Game Over");
             }
+            if (col.CompareTag("Bonus"))
+            {
+                Debug.Log("Bonus");
+                col.gameObject.SetActive(false);
+            }
         }
 
         bool IsGrounded()
