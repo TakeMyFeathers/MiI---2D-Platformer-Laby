@@ -6,7 +6,9 @@ namespace Game1A
     {
         const float rayLength = 1.2f;
 
+        private bool isRunning = false;
         private Rigidbody2D rb2D;
+        private Animator animator;
         [SerializeField] private LayerMask groundLayer;
 
         [Header("Movement parameters")]
@@ -43,6 +45,7 @@ namespace Game1A
         void Awake()
         {
             rb2D = GetComponent<Rigidbody2D>();
+            animator = GetComponent<Animator>();
         }
 
         void Start()
@@ -53,20 +56,27 @@ namespace Game1A
         // Update is called once per frame
         void Update()
         {
+            isRunning = false;
+
             if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
             {
                 Jump();
             }
             if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
             {
+                isRunning = true;
                 transform.Translate(Time.deltaTime * moveSpeed, .0f, .0f, Space.World);
             }
             if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
             {
+                isRunning = true;
                 transform.Translate(-Time.deltaTime * moveSpeed, .0f, .0f, Space.World);
             }
 
             Debug.DrawRay(transform.position, rayLength * Vector2.down, Color.white, .33f, false);
+
+            animator.SetBool("isGrounded", IsGrounded());
+            animator.SetBool("isRunning", isRunning);
         }
     }
 }
