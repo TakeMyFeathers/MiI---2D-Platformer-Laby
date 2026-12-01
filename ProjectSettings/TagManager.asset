@@ -8,6 +8,7 @@ TagManager:
   - LevelFall
   - Bonus
   - Enemy
+  - Heart
   layers:
   - Default
   - TransparentFX

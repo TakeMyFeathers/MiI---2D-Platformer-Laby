@@ -4,6 +4,7 @@ namespace Game1A
 {
     public class PlayerController : MonoBehaviour
     {
+        private int playerHeartsCount = 3;
         const float rayLength = 1.2f;
         private Vector2 startPosition;
 
@@ -22,7 +23,10 @@ namespace Game1A
         {
             if (col.CompareTag("LevelFall"))
             {
+                playerHeartsCount = playerHeartsCount>0?playerHeartsCount-1:0;
                 Debug.Log("Player fell out of the map");
+                Debug.LogFormat("Player has died! You still have {0} hearts.", playerHeartsCount);
+                    this.transform.position = startPosition;
             }
             if (col.CompareTag("LevelExit"))
             {
@@ -41,10 +45,18 @@ namespace Game1A
                 }
                 else
                 {
+                playerHeartsCount = playerHeartsCount>0?playerHeartsCount-1:0;
                     Debug.Log("Player has been killed! Raspawning!");
+                Debug.LogFormat("Player has died! You still have {0} hearts.", playerHeartsCount);
                     this.transform.position = startPosition;
                 }
 
+            }
+            if (col.CompareTag("Heart"))
+            {
+                playerHeartsCount++;
+                col.gameObject.SetActive(false);
+                Debug.LogFormat("Acquired extra heart! Now you have {0}", playerHeartsCount);
             }
         }
 
@@ -68,6 +80,7 @@ namespace Game1A
             animator = GetComponent<Animator>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             startPosition = this.transform.position;
+
         }
 
         void Start()
