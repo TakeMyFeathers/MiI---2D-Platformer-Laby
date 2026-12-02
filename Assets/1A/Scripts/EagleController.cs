@@ -1,3 +1,4 @@
+// Autor: Marcin Brzozowski
 using System.Collections;
 using UnityEngine;
 

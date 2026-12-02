@@ -35,6 +35,7 @@ namespace Game1A
             if (col.CompareTag("Bonus"))
             {
                 Debug.Log("Bonus");
+                GameManager.instance.addPoints(1);
                 col.gameObject.SetActive(false);
             }
             if (col.CompareTag("Enemy"))
@@ -91,6 +92,7 @@ namespace Game1A
         // Update is called once per frame
         void Update()
         {
+            if(GameManager.instance.currentGameState!=GameState.GAME) return;
             isRunning = false;
 
             if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
